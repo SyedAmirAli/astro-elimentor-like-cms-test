@@ -1,0 +1,75 @@
+{
+  "type": "faq",
+  "label": "FAQ",
+  "description": "Questions with expandable answers.",
+  "icon": "circle-help",
+  "variants": [
+    {
+      "name": "default",
+      "label": "Default"
+    }
+  ],
+  "fields": [
+    {
+      "name": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow"
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "name": "text",
+      "type": "textarea",
+      "label": "Intro"
+    },
+    {
+      "name": "items",
+      "type": "list",
+      "label": "Questions",
+      "itemLabel": "Question",
+      "item": [
+        {
+          "name": "question",
+          "type": "text",
+          "label": "Question",
+          "required": true
+        },
+        {
+          "name": "answer",
+          "type": "richtext",
+          "label": "Answer",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "eyebrow": "FAQ",
+    "title": "Common questions",
+    "text": "Answer what people ask most often.",
+    "items": [
+      {
+        "question": "What is your first common question?",
+        "answer": "<p>Write a clear, short answer.</p>"
+      },
+      {
+        "question": "What is your second common question?",
+        "answer": "<p>Write a clear, short answer.</p>"
+      }
+    ]
+  },
+  "defaultStyle": {
+    "background": "default",
+    "paddingY": "lg",
+    "align": "center"
+  },
+  "schema": {
+    "type": "FAQPage",
+    "items": "items",
+    "question": "question",
+    "answer": "answer"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "expect": [
+    "content/pages/broken.json: invalid JSON"
+  ]
+}

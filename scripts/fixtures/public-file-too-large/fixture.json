@@ -1,0 +1,8 @@
+{
+  "expect": [
+    "public/video.bin",
+    "over 500 KB"
+  ],
+  "bigFile": "public/video.bin",
+  "files": false
+}

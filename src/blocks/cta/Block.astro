@@ -1,0 +1,14 @@
+---
+import type { BlockProps } from '../../cms/registry';
+
+const { cms } = Astro.props as BlockProps;
+---
+
+<div class="max-w-2xl section-center:mx-auto">
+  <h2 {...cms.field('props.title', 'text', { class: 'heading' })}>{cms.text('props.title')}</h2>
+  <p {...cms.field('props.text', 'text', { class: 'lead' })}>{cms.text('props.text')}</p>
+  <div class="mt-8 flex flex-wrap gap-3 section-center:justify-center">
+    <a {...cms.field('props.primaryCta', 'link', { class: 'btn btn-primary' })}><span data-cms-text>{cms.text('props.primaryCta.text')}</span></a>
+    <a {...cms.field('props.secondaryCta', 'link', { class: 'btn btn-secondary' })}><span data-cms-text>{cms.text('props.secondaryCta.text')}</span></a>
+  </div>
+</div>

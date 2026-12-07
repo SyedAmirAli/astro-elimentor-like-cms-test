@@ -1,0 +1,32 @@
+{
+  "links": [
+    {
+      "text": "Home",
+      "href": "/",
+      "target": null,
+      "rel": null,
+      "title": null
+    },
+    {
+      "text": "About",
+      "href": "/about",
+      "target": null,
+      "rel": null,
+      "title": null
+    },
+    {
+      "text": "Contact",
+      "href": "/contact",
+      "target": null,
+      "rel": null,
+      "title": null
+    }
+  ],
+  "cta": {
+    "text": "Get in touch",
+    "href": "/contact",
+    "target": null,
+    "rel": null,
+    "title": null
+  }
+}

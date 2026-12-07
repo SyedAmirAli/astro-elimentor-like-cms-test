@@ -1,0 +1,56 @@
+# Deploy over FTP/FTPS (shared hosting, cPanel): build and upload the changed files of dist/.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+# secret: FTP_SERVER — FTP host name
+# secret: FTP_USERNAME — FTP user name
+# secret: FTP_PASSWORD — FTP password
+# secret: FTP_SERVER_DIR — Web root as seen by that user, ending with "/", e.g. public_html/
+#
+# Repository variables:
+# var: FTP_PROTOCOL — ftps (default), ftp or ftps-legacy
+# var: SITE_URL — Public address of the site, e.g. https://example.com
+# var: CMS_ADMIN_ORIGINS — Origin(s) of the CMS admin allowed to edit visually, comma separated
+
+name: Deploy (FTP)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_CMS_ADMIN_ORIGINS: ${{ vars.CMS_ADMIN_ORIGINS }}
+
+      - name: Upload
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}

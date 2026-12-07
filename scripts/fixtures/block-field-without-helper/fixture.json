@@ -1,0 +1,5 @@
+{
+  "expect": [
+    "field \"props.subtitle\" is not rendered through a helper"
+  ]
+}

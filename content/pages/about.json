@@ -1,0 +1,149 @@
+{
+  "title": "About",
+  "sections": [
+    {
+      "id": "s_ab1h7e",
+      "type": "hero",
+      "variant": "centered",
+      "props": {
+        "eyebrow": "About",
+        "title": "Tell visitors who you are",
+        "text": "A short introduction: what you do, who you do it for and why you care about doing it well.",
+        "primaryCta": {
+          "text": "Work with us",
+          "href": "/contact",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        "secondaryCta": {
+          "text": "",
+          "href": "",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        "image": null
+      },
+      "style": {
+        "background": "surface",
+        "paddingY": "xl",
+        "align": "center",
+        "hideOn": []
+      }
+    },
+    {
+      "id": "s_ab2r9t",
+      "type": "rich-text",
+      "variant": "default",
+      "props": {
+        "title": "Our story",
+        "body": "<p>Use this space for the longer version. How did it start? What problem did you want to solve?</p><h3>What we believe</h3><p>Good work is <em>clear</em>, honest and built to last. Say what that means for you in plain words.</p><ul><li>We answer quickly.</li><li>We explain our choices.</li><li>We finish what we start.</li></ul><p>When you are ready, <a href=\"/contact\">say hello</a>.</p>"
+      },
+      "style": {
+        "background": "default",
+        "paddingY": "lg",
+        "align": "left",
+        "hideOn": []
+      }
+    },
+    {
+      "id": "s_ab3m2k",
+      "type": "features",
+      "variant": "grid-2",
+      "props": {
+        "eyebrow": "Values",
+        "title": "How we work",
+        "text": "",
+        "items": [
+          {
+            "icon": "users",
+            "title": "People first",
+            "body": "We start from what our customers need, not from what is easy for us."
+          },
+          {
+            "icon": "check",
+            "title": "Keep promises",
+            "body": "Clear scope, clear dates and no surprises along the way."
+          },
+          {
+            "icon": "leaf",
+            "title": "Keep it simple",
+            "body": "The smallest solution that does the job well is usually the best one."
+          },
+          {
+            "icon": "message-circle",
+            "title": "Stay reachable",
+            "body": "A real person reads every message and replies."
+          }
+        ]
+      },
+      "style": {
+        "background": "surface",
+        "paddingY": "lg",
+        "align": "center",
+        "hideOn": []
+      }
+    },
+    {
+      "id": "s_ab4q6w",
+      "type": "image-text",
+      "variant": "image-right",
+      "props": {
+        "eyebrow": "The team",
+        "title": "A small team that cares",
+        "body": "<p>Introduce the people behind the work. A real photo here builds more trust than any slogan.</p>",
+        "link": {
+          "text": "Contact the team",
+          "href": "/contact",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        "image": {
+          "src": "/images/team.svg",
+          "alt": "Illustration of three people collaborating around a screen",
+          "title": null,
+          "width": 1200,
+          "height": 900,
+          "loading": "lazy"
+        }
+      },
+      "style": {
+        "background": "default",
+        "paddingY": "lg",
+        "align": "left",
+        "hideOn": []
+      }
+    },
+    {
+      "id": "s_ab5y8u",
+      "type": "cta",
+      "variant": "default",
+      "props": {
+        "title": "Have a project in mind?",
+        "text": "Tell us about it. We usually reply within one working day.",
+        "primaryCta": {
+          "text": "Start a conversation",
+          "href": "/contact",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        "secondaryCta": {
+          "text": "Back to home",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "title": null
+        }
+      },
+      "style": {
+        "background": "dark",
+        "paddingY": "lg",
+        "align": "center",
+        "hideOn": []
+      }
+    }
+  ]
+}

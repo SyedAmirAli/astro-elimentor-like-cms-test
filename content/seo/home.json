@@ -1,0 +1,23 @@
+{
+  "title": "A fast website you can edit visually",
+  "description": "A static website built from your own repository: edit text, images, sections and SEO visually, then publish with confidence.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": null,
+  "imageAlt": null,
+  "og": {
+    "title": null,
+    "description": null,
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": null,
+    "description": null
+  },
+  "schema": null,
+  "head": []
+}

@@ -1,0 +1,27 @@
+---
+import Icon from '../../cms/Icon.astro';
+import type { BlockProps } from '../../cms/registry';
+
+const { cms, variant } = Astro.props as BlockProps;
+const items = (cms.value('props.items') ?? []) as unknown[];
+---
+
+<div class="max-w-2xl section-center:mx-auto">
+  <p {...cms.field('props.eyebrow', 'text', { class: 'eyebrow' })}>{cms.text('props.eyebrow')}</p>
+  <h2 {...cms.field('props.title', 'text', { class: 'heading' })}>{cms.text('props.title')}</h2>
+  <p {...cms.field('props.text', 'text', { class: 'lead' })}>{cms.text('props.text')}</p>
+</div>
+
+<ul class:list={['mt-12 grid gap-5 sm:grid-cols-2', variant === 'grid-3' && 'lg:grid-cols-3', variant === 'grid-2' && 'mx-auto max-w-4xl']} {...cms.list('props.items')}>
+  {
+    items.map((_, i) => (
+      <li class="card text-left" {...cms.item(i)}>
+        <span class="mb-5 inline-flex size-12 items-center justify-center rounded-theme bg-primary/10 text-primary" {...cms.prop(`props.items.${i}.icon`)}>
+          <Icon name={cms.text(`props.items.${i}.icon`) || 'sparkles'} />
+        </span>
+        <h3 {...cms.field(`props.items.${i}.title`, 'text', { class: 'text-lg font-semibold' })}>{cms.text(`props.items.${i}.title`)}</h3>
+        <p {...cms.field(`props.items.${i}.body`, 'text', { class: 'mt-2 leading-relaxed whitespace-pre-line text-muted' })}>{cms.text(`props.items.${i}.body`)}</p>
+      </li>
+    ))
+  }
+</ul>

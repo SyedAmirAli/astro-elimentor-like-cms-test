@@ -1,0 +1,6 @@
+---
+const { cms } = Astro.props;
+---
+<h2 {...cms.field('props.title', 'text')}>{cms.text('props.title')}</h2>
+<!-- cms.field('props.subtitle', 'text') in a comment does not count -->
+<p>{Astro.props.section?.props.subtitle}</p>

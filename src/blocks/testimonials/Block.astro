@@ -1,0 +1,32 @@
+---
+import type { BlockProps } from '../../cms/registry';
+
+const { cms } = Astro.props as BlockProps;
+const items = (cms.value('props.items') ?? []) as unknown[];
+---
+
+<div class="max-w-2xl section-center:mx-auto">
+  <p {...cms.field('props.eyebrow', 'text', { class: 'eyebrow' })}>{cms.text('props.eyebrow')}</p>
+  <h2 {...cms.field('props.title', 'text', { class: 'heading' })}>{cms.text('props.title')}</h2>
+</div>
+
+<ul class="mt-12 flex flex-wrap justify-center gap-5" {...cms.list('props.items')}>
+  {
+    items.map((_, i) => (
+      <li class="flex w-full text-left md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]" {...cms.item(i)}>
+        <figure class="card flex w-full flex-col justify-between gap-6">
+          <blockquote>
+            <p {...cms.field(`props.items.${i}.quote`, 'text', { class: 'text-lg leading-relaxed whitespace-pre-line' })}>{cms.text(`props.items.${i}.quote`)}</p>
+          </blockquote>
+          <figcaption class="flex items-center gap-3">
+            <img {...cms.field(`props.items.${i}.avatar`, 'image', { class: 'size-12 rounded-full bg-surface-alt object-cover' })} />
+            <span>
+              <span {...cms.field(`props.items.${i}.name`, 'text', { class: 'block font-semibold' })}>{cms.text(`props.items.${i}.name`)}</span>
+              <span {...cms.field(`props.items.${i}.role`, 'text', { class: 'block text-sm text-muted' })}>{cms.text(`props.items.${i}.role`)}</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+    ))
+  }
+</ul>

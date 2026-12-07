@@ -1,0 +1,57 @@
+---
+/** Every page uses this layout. All <head> output comes from SeoHead. */
+import { fileAttrs } from '../cms/attrs';
+import { globalSeo, pageByRoute, seoFilePath } from '../cms/content';
+import { normalizeRoute, slugFromRoute } from '../cms/routes';
+import SeoHead from '../cms/SeoHead.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import '../styles/global.css';
+
+interface Props {
+  route?: string;
+  /** fallback title when content/seo has none */
+  title?: string;
+  /** content file bound inside <main> (code pages); block pages set it automatically */
+  file?: string;
+  noindex?: boolean;
+  /** no header and footer */
+  bare?: boolean;
+}
+
+const { title, noindex, bare = false } = Astro.props;
+const route = normalizeRoute(Astro.props.route ?? Astro.url.pathname);
+const page = pageByRoute(route);
+const contentFile = Astro.props.file ?? page?.file;
+const lang = (globalSeo.locale || 'en').replace('_', '-');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <SeoHead route={route} title={title} noindex={noindex} />
+  </head>
+  <body data-cms-page-file={page?.file} data-cms-seo-file={seoFilePath(slugFromRoute(route))}>
+    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-theme focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-contrast">
+      Skip to content
+    </a>
+    {!bare && <Header route={route} />}
+    <main id="content" {...(contentFile ? fileAttrs(contentFile) : {})}>
+      <slot />
+    </main>
+    {!bare && <Footer />}
+    <script>
+      // The edit runtime is downloaded only inside the CMS editor iframe.
+      try {
+        const flag = new URLSearchParams(location.search).get('cms-edit');
+        if (flag === '0') sessionStorage.removeItem('cms-edit');
+        else if (flag === '1') sessionStorage.setItem('cms-edit', '1');
+        if (window.parent !== window && sessionStorage.getItem('cms-edit') === '1') {
+          import('../cms/edit-mode/index').then((editor) => editor.start());
+        }
+      } catch {
+        /* storage blocked: no edit mode */
+      }
+    </script>
+  </body>
+</html>

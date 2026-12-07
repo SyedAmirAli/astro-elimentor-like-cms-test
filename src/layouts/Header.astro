@@ -1,0 +1,65 @@
+---
+import { createCms, fileAttrs } from '../cms/attrs';
+import { header, site } from '../cms/content';
+import Icon from '../cms/Icon.astro';
+
+interface Props {
+  route: string;
+}
+
+const { route } = Astro.props;
+const nav = createCms(header);
+const info = createCms(site);
+const hasLogo = Boolean(site.logo?.src);
+const current = (href?: string | null) => (href === route ? 'page' : undefined);
+const linkClass = 'rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-fg aria-[current=page]:text-fg';
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur" {...fileAttrs('content/globals/header.json')}>
+  <div class="cms-container flex h-16 items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2.5 font-heading text-lg font-bold tracking-tight" {...fileAttrs('content/globals/site.json')}>
+      <img {...info.field('logo', 'image', { class: 'h-8 w-auto' })} />
+      <span {...info.field('name', 'text', { class: hasLogo ? 'sr-only sm:not-sr-only' : '' })}>{info.text('name')}</span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+      <ul class="flex items-center gap-1" {...nav.list('links')}>
+        {
+          header.links.map((_, i) => (
+            <li {...nav.item(i)}>
+              <a {...nav.field(`links.${i}`, 'link', { class: linkClass })} aria-current={current(header.links[i]?.href)}>
+                <span data-cms-text>{nav.text(`links.${i}.text`)}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a {...nav.field('cta', 'link', { class: 'btn btn-primary ml-3 !min-h-10 !py-2 text-sm' })}>
+        <span data-cms-text>{nav.text('cta.text')}</span>
+      </a>
+    </nav>
+
+    <details class="group md:hidden">
+      <summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-theme border border-line [&::-webkit-details-marker]:hidden" aria-label="Menu">
+        <span class="group-open:hidden"><Icon name="menu" class="size-5" /></span>
+        <span class="hidden group-open:block"><Icon name="x" class="size-5" /></span>
+      </summary>
+      <nav class="absolute inset-x-0 top-16 border-b border-line bg-bg px-5 pt-2 pb-5 shadow-lg" aria-label="Main (mobile)">
+        <ul {...nav.list('links')}>
+          {
+            header.links.map((_, i) => (
+              <li {...nav.item(i)}>
+                <a {...nav.field(`links.${i}`, 'link', { class: `${linkClass} block py-3 text-base` })} aria-current={current(header.links[i]?.href)}>
+                  <span data-cms-text>{nav.text(`links.${i}.text`)}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a {...nav.field('cta', 'link', { class: 'btn btn-primary mt-3 w-full' })}>
+          <span data-cms-text>{nav.text('cta.text')}</span>
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>

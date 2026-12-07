@@ -1,0 +1,8 @@
+{
+  "expect": [
+    "sections[0].props.title: is required",
+    "sections[0].props.bogus: unknown key",
+    "sections[0].style.background",
+    "unknown variant \"huge\""
+  ]
+}

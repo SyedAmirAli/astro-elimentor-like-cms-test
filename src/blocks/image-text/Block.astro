@@ -1,0 +1,22 @@
+---
+import Icon from '../../cms/Icon.astro';
+import type { BlockProps } from '../../cms/registry';
+import { sanitizeRichText } from '../../cms/sanitize';
+
+const { cms, variant } = Astro.props as BlockProps;
+---
+
+<div class="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+  <div class:list={[variant === 'image-right' && 'md:order-2']}>
+    <img {...cms.field('props.image', 'image', { class: 'h-auto w-full rounded-[calc(var(--theme-radius)*2)] border border-line' })} />
+  </div>
+  <div>
+    <p {...cms.field('props.eyebrow', 'text', { class: 'eyebrow' })}>{cms.text('props.eyebrow')}</p>
+    <h2 {...cms.field('props.title', 'text', { class: 'heading' })}>{cms.text('props.title')}</h2>
+    <div {...cms.field('props.body', 'richtext', { class: 'prose-cms mt-5' })} set:html={sanitizeRichText(cms.value('props.body'))} />
+    <a {...cms.field('props.link', 'link', { class: 'group mt-7 inline-flex items-center gap-2 font-semibold text-primary' })}>
+      <span data-cms-text>{cms.text('props.link.text')}</span>
+      <span class="transition-transform group-hover:translate-x-1"><Icon name="arrow-right" class="size-4" /></span>
+    </a>
+  </div>
+</div>

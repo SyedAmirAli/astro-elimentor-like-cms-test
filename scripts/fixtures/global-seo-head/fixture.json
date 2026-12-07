@@ -1,0 +1,5 @@
+{
+  "expect": [
+    "content/globals/seo.json: head[0]"
+  ]
+}

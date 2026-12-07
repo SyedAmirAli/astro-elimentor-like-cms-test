@@ -1,0 +1,28 @@
+---
+import Icon from '../../cms/Icon.astro';
+import type { BlockProps } from '../../cms/registry';
+import { sanitizeRichText } from '../../cms/sanitize';
+
+const { cms } = Astro.props as BlockProps;
+const items = (cms.value('props.items') ?? []) as unknown[];
+---
+
+<div class="max-w-2xl section-center:mx-auto">
+  <p {...cms.field('props.eyebrow', 'text', { class: 'eyebrow' })}>{cms.text('props.eyebrow')}</p>
+  <h2 {...cms.field('props.title', 'text', { class: 'heading' })}>{cms.text('props.title')}</h2>
+  <p {...cms.field('props.text', 'text', { class: 'lead' })}>{cms.text('props.text')}</p>
+</div>
+
+<div class="mx-auto mt-10 max-w-3xl divide-y divide-line border-y border-line text-left" {...cms.list('props.items')}>
+  {
+    items.map((_, i) => (
+      <details class="group" {...cms.item(i)}>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+          <span {...cms.field(`props.items.${i}.question`, 'text')}>{cms.text(`props.items.${i}.question`)}</span>
+          <span class="shrink-0 text-primary transition-transform group-open:rotate-45"><Icon name="plus" class="size-5" /></span>
+        </summary>
+        <div {...cms.field(`props.items.${i}.answer`, 'richtext', { class: 'prose-cms pr-11 pb-6' })} set:html={sanitizeRichText(cms.value(`props.items.${i}.answer`))} />
+      </details>
+    ))
+  }
+</div>

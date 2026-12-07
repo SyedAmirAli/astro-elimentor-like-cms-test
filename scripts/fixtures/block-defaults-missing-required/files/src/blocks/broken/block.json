@@ -1,0 +1,19 @@
+{
+  "type": "broken",
+  "label": "Broken",
+  "variants": [
+    {
+      "name": "default",
+      "label": "Default"
+    }
+  ],
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "label": "T",
+      "required": true
+    }
+  ],
+  "defaults": {}
+}

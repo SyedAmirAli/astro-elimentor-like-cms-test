@@ -1,0 +1,7 @@
+{
+  "siteName": "My Site",
+  "titleTemplate": "%s",
+  "head": [
+    "just text"
+  ]
+}

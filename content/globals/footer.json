@@ -1,0 +1,44 @@
+{
+  "text": "A short line about what you do. It appears at the bottom of every page.",
+  "columns": [
+    {
+      "title": "Pages",
+      "links": [
+        {
+          "text": "Home",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        {
+          "text": "About",
+          "href": "/about",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        {
+          "text": "Contact",
+          "href": "/contact",
+          "target": null,
+          "rel": null,
+          "title": null
+        }
+      ]
+    },
+    {
+      "title": "Resources",
+      "links": [
+        {
+          "text": "Sitemap",
+          "href": "/sitemap-index.xml",
+          "target": null,
+          "rel": null,
+          "title": null
+        }
+      ]
+    }
+  ],
+  "copyright": "© My Site. All rights reserved."
+}

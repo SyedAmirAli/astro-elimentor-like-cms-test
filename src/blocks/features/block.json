@@ -1,0 +1,215 @@
+{
+  "type": "features",
+  "label": "Features",
+  "description": "Grid of icon, title and short text.",
+  "icon": "layout-grid",
+  "variants": [
+    {
+      "name": "grid-3",
+      "label": "Three columns"
+    },
+    {
+      "name": "grid-2",
+      "label": "Two columns"
+    }
+  ],
+  "fields": [
+    {
+      "name": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow"
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "name": "text",
+      "type": "textarea",
+      "label": "Intro"
+    },
+    {
+      "name": "items",
+      "type": "list",
+      "label": "Features",
+      "itemLabel": "Feature",
+      "item": [
+        {
+          "name": "icon",
+          "type": "select",
+          "label": "Icon",
+          "format": "icon",
+          "options": [
+            {
+              "value": "sparkles",
+              "label": "Sparkles"
+            },
+            {
+              "value": "zap",
+              "label": "Zap"
+            },
+            {
+              "value": "shield-check",
+              "label": "Shield check"
+            },
+            {
+              "value": "rocket",
+              "label": "Rocket"
+            },
+            {
+              "value": "search",
+              "label": "Search"
+            },
+            {
+              "value": "layers",
+              "label": "Layers"
+            },
+            {
+              "value": "palette",
+              "label": "Palette"
+            },
+            {
+              "value": "mouse-pointer-click",
+              "label": "Mouse pointer click"
+            },
+            {
+              "value": "git-branch",
+              "label": "Git branch"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            },
+            {
+              "value": "gauge",
+              "label": "Gauge"
+            },
+            {
+              "value": "smartphone",
+              "label": "Smartphone"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "users",
+              "label": "Users"
+            },
+            {
+              "value": "message-circle",
+              "label": "Message circle"
+            },
+            {
+              "value": "mail",
+              "label": "Mail"
+            },
+            {
+              "value": "phone",
+              "label": "Phone"
+            },
+            {
+              "value": "map-pin",
+              "label": "Map pin"
+            },
+            {
+              "value": "lock",
+              "label": "Lock"
+            },
+            {
+              "value": "chart-column",
+              "label": "Chart column"
+            },
+            {
+              "value": "settings",
+              "label": "Settings"
+            },
+            {
+              "value": "pen-line",
+              "label": "Pen line"
+            },
+            {
+              "value": "image",
+              "label": "Image"
+            },
+            {
+              "value": "code",
+              "label": "Code"
+            },
+            {
+              "value": "cloud",
+              "label": "Cloud"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Title",
+          "required": true
+        },
+        {
+          "name": "body",
+          "type": "textarea",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "eyebrow": "Features",
+    "title": "Everything you need",
+    "text": "Describe what makes your offer worth choosing.",
+    "items": [
+      {
+        "icon": "sparkles",
+        "title": "First feature",
+        "body": "Explain the benefit in one or two sentences."
+      },
+      {
+        "icon": "zap",
+        "title": "Second feature",
+        "body": "Explain the benefit in one or two sentences."
+      },
+      {
+        "icon": "shield-check",
+        "title": "Third feature",
+        "body": "Explain the benefit in one or two sentences."
+      }
+    ]
+  },
+  "defaultStyle": {
+    "background": "surface",
+    "paddingY": "lg",
+    "align": "center"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "My Site",
+  "tagline": "A website you can edit visually",
+  "logo": {
+    "src": "/favicon.svg",
+    "alt": "",
+    "title": null,
+    "width": 32,
+    "height": 32,
+    "loading": "eager"
+  },
+  "email": "hello@example.com",
+  "phone": "+1 555 010 2030",
+  "address": "12 Example Street, Sample City 1000",
+  "social": [
+    {
+      "text": "GitHub",
+      "href": "https://github.com",
+      "target": "_blank",
+      "rel": null,
+      "title": null
+    },
+    {
+      "text": "LinkedIn",
+      "href": "https://www.linkedin.com",
+      "target": "_blank",
+      "rel": null,
+      "title": null
+    }
+  ]
+}

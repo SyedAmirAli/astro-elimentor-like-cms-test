@@ -1,0 +1,83 @@
+{
+  "type": "logos",
+  "label": "Logos",
+  "description": "A row of partner or customer logos.",
+  "icon": "shapes",
+  "variants": [
+    {
+      "name": "default",
+      "label": "Default"
+    }
+  ],
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "name": "items",
+      "type": "list",
+      "label": "Logos",
+      "itemLabel": "Logo",
+      "item": [
+        {
+          "name": "image",
+          "type": "image",
+          "label": "Logo",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "title": "Trusted by",
+    "items": [
+      {
+        "image": {
+          "src": "/images/logos/logo-1.svg",
+          "alt": "Example logo 1",
+          "title": null,
+          "width": 160,
+          "height": 40,
+          "loading": "lazy"
+        }
+      },
+      {
+        "image": {
+          "src": "/images/logos/logo-2.svg",
+          "alt": "Example logo 2",
+          "title": null,
+          "width": 160,
+          "height": 40,
+          "loading": "lazy"
+        }
+      },
+      {
+        "image": {
+          "src": "/images/logos/logo-3.svg",
+          "alt": "Example logo 3",
+          "title": null,
+          "width": 160,
+          "height": 40,
+          "loading": "lazy"
+        }
+      },
+      {
+        "image": {
+          "src": "/images/logos/logo-4.svg",
+          "alt": "Example logo 4",
+          "title": null,
+          "width": 160,
+          "height": 40,
+          "loading": "lazy"
+        }
+      }
+    ]
+  },
+  "defaultStyle": {
+    "background": "default",
+    "paddingY": "md",
+    "align": "center"
+  }
+}

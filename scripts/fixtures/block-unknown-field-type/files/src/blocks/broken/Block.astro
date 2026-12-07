@@ -1,0 +1,4 @@
+---
+const { cms } = Astro.props;
+---
+<h2 {...cms.field('props.title', 'text')}>{cms.text('props.title')}</h2>

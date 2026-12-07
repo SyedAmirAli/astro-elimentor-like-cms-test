@@ -1,0 +1,303 @@
+{
+  "title": "Home",
+  "sections": [
+    {
+      "id": "s_h1x7qa",
+      "type": "hero",
+      "variant": "split",
+      "props": {
+        "eyebrow": "Your new website is ready",
+        "title": "Edit your site visually. Keep it fast forever.",
+        "text": "This page is plain static HTML built from files in your own repository. Open the editor, click any text or image, change it and publish.",
+        "primaryCta": {
+          "text": "See how it works",
+          "href": "/about",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        "secondaryCta": {
+          "text": "Get in touch",
+          "href": "/contact",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        "image": {
+          "src": "/images/editor.svg",
+          "alt": "Illustration of a visual editor: a sidebar of fields next to a live page preview",
+          "title": null,
+          "width": 1200,
+          "height": 900,
+          "loading": "eager"
+        }
+      },
+      "style": {
+        "background": "default",
+        "paddingY": "xl",
+        "align": "left",
+        "hideOn": []
+      }
+    },
+    {
+      "id": "s_lg4m2p",
+      "type": "logos",
+      "variant": "default",
+      "props": {
+        "title": "Add the logos of the people you work with",
+        "items": [
+          {
+            "image": {
+              "src": "/images/logos/logo-1.svg",
+              "alt": "Example company Northwind",
+              "title": null,
+              "width": 160,
+              "height": 40,
+              "loading": "lazy"
+            }
+          },
+          {
+            "image": {
+              "src": "/images/logos/logo-2.svg",
+              "alt": "Example company Lumen",
+              "title": null,
+              "width": 160,
+              "height": 40,
+              "loading": "lazy"
+            }
+          },
+          {
+            "image": {
+              "src": "/images/logos/logo-3.svg",
+              "alt": "Example company Harbor",
+              "title": null,
+              "width": 160,
+              "height": 40,
+              "loading": "lazy"
+            }
+          },
+          {
+            "image": {
+              "src": "/images/logos/logo-4.svg",
+              "alt": "Example company Quanta",
+              "title": null,
+              "width": 160,
+              "height": 40,
+              "loading": "lazy"
+            }
+          },
+          {
+            "image": {
+              "src": "/images/logos/logo-5.svg",
+              "alt": "Example company Fernway",
+              "title": null,
+              "width": 160,
+              "height": 40,
+              "loading": "lazy"
+            }
+          }
+        ]
+      },
+      "style": {
+        "background": "default",
+        "paddingY": "sm",
+        "align": "center",
+        "hideOn": []
+      }
+    },
+    {
+      "id": "s_ft9k3d",
+      "type": "features",
+      "variant": "grid-3",
+      "props": {
+        "eyebrow": "Why this setup",
+        "title": "Everything a modern site needs, nothing it does not",
+        "text": "No database on the public site, no plugins to patch, no lock-in.",
+        "items": [
+          {
+            "icon": "mouse-pointer-click",
+            "title": "Point, click, edit",
+            "body": "Change text, links, images and section order right on the page you are looking at."
+          },
+          {
+            "icon": "gauge",
+            "title": "Static and quick",
+            "body": "Pages are built ahead of time and served as files, so they load fast on any hosting."
+          },
+          {
+            "icon": "search",
+            "title": "Search friendly",
+            "body": "Every page has its own title, description, social preview and structured data."
+          },
+          {
+            "icon": "git-branch",
+            "title": "Your repository",
+            "body": "Content and code live in Git. Every publish is recorded and can be reviewed."
+          },
+          {
+            "icon": "palette",
+            "title": "Consistent design",
+            "body": "Colors, fonts and spacing come from one theme, so edits stay on brand."
+          },
+          {
+            "icon": "shield-check",
+            "title": "Checked before live",
+            "body": "Automated checks and a full build run before changes reach your visitors."
+          }
+        ]
+      },
+      "style": {
+        "background": "surface",
+        "paddingY": "lg",
+        "align": "center",
+        "hideOn": []
+      }
+    },
+    {
+      "id": "s_it2v8n",
+      "type": "image-text",
+      "variant": "image-left",
+      "props": {
+        "eyebrow": "How publishing works",
+        "title": "Draft calmly, publish when it is right",
+        "body": "<p>Your edits are saved as a draft first. Nothing changes for visitors until you publish.</p><ul><li><strong>Edit</strong> on the page or in the sidebar.</li><li><strong>Review</strong> the list of changes.</li><li><strong>Publish</strong> and the site rebuilds itself.</li></ul>",
+        "link": {
+          "text": "Read about the project",
+          "href": "/about",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        "image": {
+          "src": "/images/publish.svg",
+          "alt": "Illustration of a change moving from draft through checks to the live site",
+          "title": null,
+          "width": 1200,
+          "height": 900,
+          "loading": "lazy"
+        }
+      },
+      "style": {
+        "background": "default",
+        "paddingY": "lg",
+        "align": "left",
+        "hideOn": []
+      }
+    },
+    {
+      "id": "s_ts6w1c",
+      "type": "testimonials",
+      "variant": "default",
+      "props": {
+        "eyebrow": "Testimonials",
+        "title": "Show what your customers say",
+        "items": [
+          {
+            "quote": "Sample quote: updating our opening hours used to take an email and three days. Now it takes a minute.",
+            "name": "Sample Customer",
+            "role": "Replace with a real person",
+            "avatar": {
+              "src": "/images/avatar-1.svg",
+              "alt": "",
+              "title": null,
+              "width": 96,
+              "height": 96,
+              "loading": "lazy"
+            }
+          },
+          {
+            "quote": "Sample quote: the new pages are quick on our phones and the design stays tidy whoever edits them.",
+            "name": "Another Customer",
+            "role": "Replace with a real person",
+            "avatar": {
+              "src": "/images/avatar-2.svg",
+              "alt": "",
+              "title": null,
+              "width": 96,
+              "height": 96,
+              "loading": "lazy"
+            }
+          },
+          {
+            "quote": "Sample quote: our developer and our writer work on the same site without getting in each other's way.",
+            "name": "Third Customer",
+            "role": "Replace with a real person",
+            "avatar": {
+              "src": "/images/avatar-3.svg",
+              "alt": "",
+              "title": null,
+              "width": 96,
+              "height": 96,
+              "loading": "lazy"
+            }
+          }
+        ]
+      },
+      "style": {
+        "background": "surface",
+        "paddingY": "lg",
+        "align": "center",
+        "hideOn": []
+      }
+    },
+    {
+      "id": "s_fq3j5r",
+      "type": "faq",
+      "variant": "default",
+      "props": {
+        "eyebrow": "FAQ",
+        "title": "Questions you might have",
+        "text": "Edit these, or add the ones your visitors really ask.",
+        "items": [
+          {
+            "question": "Where is my content stored?",
+            "answer": "<p>In your own repository, as small JSON files in the <strong>content</strong> folder.</p>"
+          },
+          {
+            "question": "Do I need to know how to code?",
+            "answer": "<p>No. The visual editor covers text, images, links, sections and SEO. Developers can still change anything in code.</p>"
+          },
+          {
+            "question": "When do my changes go live?",
+            "answer": "<p>When you publish. The site is then rebuilt and deployed automatically, which usually takes a few minutes.</p>"
+          }
+        ]
+      },
+      "style": {
+        "background": "default",
+        "paddingY": "lg",
+        "align": "center",
+        "hideOn": []
+      }
+    },
+    {
+      "id": "s_ct8b4z",
+      "type": "cta",
+      "variant": "default",
+      "props": {
+        "title": "Make this site yours",
+        "text": "Start by changing the headline above, then swap in your own pictures and pages.",
+        "primaryCta": {
+          "text": "Contact us",
+          "href": "/contact",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        "secondaryCta": {
+          "text": "About this site",
+          "href": "/about",
+          "target": null,
+          "rel": null,
+          "title": null
+        }
+      },
+      "style": {
+        "background": "primary",
+        "paddingY": "lg",
+        "align": "center",
+        "hideOn": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "expect": [
+    "must match s_[a-z0-9]{6}"
+  ]
+}

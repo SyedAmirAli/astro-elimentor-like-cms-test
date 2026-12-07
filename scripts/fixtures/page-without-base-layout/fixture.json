@@ -1,0 +1,5 @@
+{
+  "expect": [
+    "src/pages/broken.astro: every page must render inside BaseLayout"
+  ]
+}

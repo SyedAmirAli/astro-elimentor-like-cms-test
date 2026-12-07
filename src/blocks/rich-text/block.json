@@ -1,0 +1,34 @@
+{
+  "type": "rich-text",
+  "label": "Rich text",
+  "description": "Heading and formatted text in a readable column.",
+  "icon": "type",
+  "variants": [
+    {
+      "name": "default",
+      "label": "Default"
+    }
+  ],
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "name": "body",
+      "type": "richtext",
+      "label": "Body",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "title": "Section title",
+    "body": "<p>Write your text here. You can use <strong>bold</strong>, <em>italic</em>, links and lists.</p>"
+  },
+  "defaultStyle": {
+    "background": "default",
+    "paddingY": "lg",
+    "align": "left"
+  }
+}

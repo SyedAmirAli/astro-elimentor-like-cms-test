@@ -1,0 +1,5 @@
+{
+  "expect": [
+    "src/pages/broken.astro: <title> is not allowed"
+  ]
+}

@@ -1,0 +1,51 @@
+---
+import { createCms, fileAttrs } from '../cms/attrs';
+import { footer, site } from '../cms/content';
+
+const content = createCms(footer);
+const info = createCms(site);
+---
+
+<footer class="border-t border-line bg-surface" {...fileAttrs('content/globals/footer.json')}>
+  <div class="cms-container py-14">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_2fr]">
+      <div>
+        <div {...fileAttrs('content/globals/site.json')}>
+          <p {...info.field('name', 'text', { class: 'font-heading text-lg font-bold' })}>{info.text('name')}</p>
+        </div>
+        <p {...content.field('text', 'text', { class: 'mt-3 max-w-xs text-sm leading-relaxed whitespace-pre-line text-muted' })}>{content.text('text')}</p>
+        <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm" {...fileAttrs('content/globals/site.json')} {...info.list('social')}>
+          {
+            (site.social ?? []).map((_, i) => (
+              <li {...info.item(i)}>
+                <a {...info.field(`social.${i}`, 'link', { class: 'font-medium text-muted hover:text-fg' })}>
+                  <span data-cms-text>{info.text(`social.${i}.text`)}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3" {...content.list('columns')}>
+        {
+          footer.columns.map((column, i) => (
+            <div {...content.item(i)}>
+              <h2 {...content.field(`columns.${i}.title`, 'text', { class: 'text-sm font-semibold' })}>{content.text(`columns.${i}.title`)}</h2>
+              <ul class="mt-4 space-y-3 text-sm" {...content.list(`columns.${i}.links`)}>
+                {column.links.map((_, j) => (
+                  <li {...content.item(j)}>
+                    <a {...content.field(`columns.${i}.links.${j}`, 'link', { class: 'text-muted hover:text-fg' })}>
+                      <span data-cms-text>{content.text(`columns.${i}.links.${j}.text`)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <p {...content.field('copyright', 'text', { class: 'mt-12 border-t border-line pt-6 text-sm text-muted' })}>{content.text('copyright')}</p>
+  </div>
+</footer>

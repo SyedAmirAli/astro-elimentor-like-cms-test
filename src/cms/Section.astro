@@ -1,0 +1,21 @@
+---
+import { createCms } from './attrs';
+import { blocks } from './registry';
+import type { Section } from './types';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const block = blocks[section.type];
+if (!block) throw new Error(`Unknown block type "${section.type}" (section ${section.id})`);
+const { Component } = block;
+const cms = createCms(section);
+---
+
+<section {...cms.section()}>
+  <div class="cms-container">
+    <Component cms={cms} variant={section.variant} />
+  </div>
+</section>

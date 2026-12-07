@@ -1,0 +1,11 @@
+{
+  "title": "Broken",
+  "sections": [
+    {
+      "id": "s_abc123",
+      "type": "nope",
+      "variant": "default",
+      "props": {}
+    }
+  ]
+}

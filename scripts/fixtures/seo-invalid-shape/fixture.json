@@ -1,0 +1,7 @@
+{
+  "expect": [
+    "content/seo/about.json: titel: unknown key",
+    "robots.index: must be a boolean",
+    "schema: must be a JSON-LD object"
+  ]
+}

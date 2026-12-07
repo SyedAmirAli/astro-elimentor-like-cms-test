@@ -1,0 +1,7 @@
+{
+    "version": 1,
+    "name": "Astro CMS Test With Laravel Backend",
+    "siteUrl": "https://astro-laravel-cms-test.vercel.app",
+    "contentDir": "content",
+    "blocksDir": "src/blocks"
+}

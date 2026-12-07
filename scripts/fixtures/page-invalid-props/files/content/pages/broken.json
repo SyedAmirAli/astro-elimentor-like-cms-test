@@ -1,0 +1,16 @@
+{
+  "title": "Broken",
+  "sections": [
+    {
+      "id": "s_abc123",
+      "type": "cta",
+      "variant": "huge",
+      "props": {
+        "bogus": 1
+      },
+      "style": {
+        "background": "#fff"
+      }
+    }
+  ]
+}

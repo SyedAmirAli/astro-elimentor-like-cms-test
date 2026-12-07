@@ -1,0 +1,69 @@
+{
+  "type": "image-text",
+  "label": "Image + Text",
+  "description": "Image beside a heading, formatted text and a link.",
+  "icon": "panel-left",
+  "variants": [
+    {
+      "name": "image-left",
+      "label": "Image left"
+    },
+    {
+      "name": "image-right",
+      "label": "Image right"
+    }
+  ],
+  "fields": [
+    {
+      "name": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow"
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "label": "Title",
+      "required": true
+    },
+    {
+      "name": "body",
+      "type": "richtext",
+      "label": "Body"
+    },
+    {
+      "name": "link",
+      "type": "link",
+      "label": "Link"
+    },
+    {
+      "name": "image",
+      "type": "image",
+      "label": "Image"
+    }
+  ],
+  "defaults": {
+    "eyebrow": "About",
+    "title": "Tell the story behind it",
+    "body": "<p>Pair a picture with a few paragraphs that give visitors the context they need.</p>",
+    "link": {
+      "text": "Read more",
+      "href": "/about",
+      "target": null,
+      "rel": null,
+      "title": null
+    },
+    "image": {
+      "src": "/images/placeholder.svg",
+      "alt": "Placeholder illustration",
+      "title": null,
+      "width": 1200,
+      "height": 900,
+      "loading": "lazy"
+    }
+  },
+  "defaultStyle": {
+    "background": "default",
+    "paddingY": "lg",
+    "align": "left"
+  }
+}

@@ -1,0 +1,70 @@
+---
+/**
+ * Pre-rendered markup of every block x variant, used by the visual editor to
+ * insert sections without a server. Two templates per pair:
+ *  - data-cms-block-template: the block with its block.json defaults
+ *  - data-cms-item-template:  every list reduced to one complete item
+ */
+import { blocks } from '../../cms/registry';
+import Icon from '../../cms/Icon.astro';
+import Section from '../../cms/Section.astro';
+import type { BlockDef, FieldDef, Section as SectionType } from '../../cms/types';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+function oneItem(fields: FieldDef[], values: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(
+    fields.map((field) => {
+      const value = values[field.name];
+      if (field.type === 'list') return [field.name, [oneItem(field.item!, (value as Record<string, unknown>[] | undefined)?.[0] ?? {})]];
+      if (field.type === 'group') return [field.name, oneItem(field.fields!, (value as Record<string, unknown>) ?? {})];
+      return [field.name, value ?? null];
+    }),
+  );
+}
+
+const section = (def: BlockDef, variant: string, props: Record<string, unknown>): SectionType => ({
+  id: 's_tmpl00',
+  type: def.type,
+  variant,
+  props,
+  style: def.defaultStyle,
+});
+
+const all = Object.values(blocks)
+  .map((b) => b.def)
+  .sort((a, b) => a.type.localeCompare(b.type));
+
+const iconNames = new Set<string>();
+const collectIcons = (fields: FieldDef[]) => {
+  for (const field of fields) {
+    if (field.format === 'icon') field.options?.forEach((o) => iconNames.add(o.value));
+    collectIcons(field.item ?? field.fields ?? []);
+  }
+};
+all.forEach((def) => collectIcons(def.fields));
+---
+
+<BaseLayout route="/_cms/blocks" title="Block templates" noindex bare>
+  <p class="cms-container py-10 text-muted">Block templates used by the visual editor.</p>
+  {
+    all.flatMap((def) =>
+      def.variants.map((variant) => (
+        <>
+          <template data-cms-block-template={`${def.type}:${variant.name}`}>
+            <Section section={section(def, variant.name, def.defaults)} />
+          </template>
+          <template data-cms-item-template={`${def.type}:${variant.name}`}>
+            <Section section={section(def, variant.name, oneItem(def.fields, def.defaults))} />
+          </template>
+        </>
+      )),
+    )
+  }
+  {
+    [...iconNames].map((name) => (
+      <template data-cms-icon={name}>
+        <Icon name={name} />
+      </template>
+    ))
+  }
+</BaseLayout>

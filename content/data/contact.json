@@ -1,0 +1,39 @@
+{
+  "eyebrow": "Contact",
+  "title": "Let's talk",
+  "intro": "Questions, ideas or a project you want to discuss? Pick whichever way suits you.",
+  "email": {
+    "text": "hello@example.com",
+    "href": "mailto:hello@example.com",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "phone": {
+    "text": "+1 555 010 2030",
+    "href": "tel:+15550102030",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "address": "12 Example Street\nSample City 1000",
+  "emailLabel": "Email",
+  "phoneLabel": "Phone",
+  "addressLabel": "Visit",
+  "cta": {
+    "text": "Send an email",
+    "href": "mailto:hello@example.com",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "note": "We usually reply within one working day.",
+  "image": {
+    "src": "/images/contact.svg",
+    "alt": "Illustration of a message being delivered",
+    "title": null,
+    "width": 1200,
+    "height": 900,
+    "loading": "eager"
+  }
+}

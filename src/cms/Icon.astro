@@ -1,0 +1,20 @@
+---
+/** Lucide icon by name (kebab-case), inlined at build time. */
+import * as icons from 'lucide-static';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = 'size-6' } = Astro.props;
+const key = name.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
+const library = icons as unknown as Record<string, string>;
+const svg = (library[key] ?? library.Circle!)
+  .replace(/<!--[\s\S]*?-->/, '')
+  .replace(/\s(width|height)="24"/g, '')
+  .replace(/class="[^"]*"/, `class="${className.replace(/"/g, '')}" aria-hidden="true" focusable="false"`)
+  .trim();
+---
+
+<Fragment set:html={svg} />

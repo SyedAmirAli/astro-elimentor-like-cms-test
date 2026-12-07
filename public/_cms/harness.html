@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>CMS edit protocol harness</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; display: grid; grid-template-columns: 340px 1fr; height: 100vh; font: 13px/1.45 system-ui, sans-serif; color: #0f172a; }
+      aside { display: flex; flex-direction: column; gap: 8px; padding: 12px; overflow: hidden; border-right: 1px solid #e2e8f0; background: #f8fafc; }
+      h1 { margin: 0; font-size: 14px; }
+      p { margin: 0; color: #52607a; }
+      .buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+      button { padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; font: inherit; }
+      button:hover { border-color: #7c3aed; }
+      input, textarea { width: 100%; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px; font: 12px ui-monospace, monospace; }
+      #log { flex: 1; min-height: 80px; margin: 0; padding: 8px; overflow: auto; border-radius: 6px; background: #0f172a; color: #e2e8f0; font: 11px/1.5 ui-monospace, monospace; white-space: pre-wrap; word-break: break-all; }
+      iframe { width: 100%; height: 100%; border: 0; }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h1>Edit protocol harness</h1>
+      <p>
+        The page only accepts allowed admin origins. Run <code>npm run preview -- --port 8000</code>, or build with
+        <code>PUBLIC_CMS_ADMIN_ORIGINS</code> set to this origin.
+      </p>
+      <input id="url" value="/about?cms-edit=1" aria-label="Page URL" />
+      <div class="buttons" id="buttons"></div>
+      <textarea id="custom" rows="3" aria-label="Custom message">{"type":"cms:hello"}</textarea>
+      <div class="buttons"><button id="send">Send custom JSON</button><button id="clear">Clear log</button></div>
+      <pre id="log" aria-live="polite"></pre>
+    </aside>
+    <iframe id="page" title="Page being edited"></iframe>
+
+    <script>
+      const frame = document.getElementById('page');
+      const log = document.getElementById('log');
+      const state = { page: null, selected: null, inline: true, inserted: 0 };
+      window.received = [];
+
+      const write = (arrow, message) => {
+        log.textContent += `${arrow} ${JSON.stringify(message).slice(0, 400)}\n`;
+        log.scrollTop = log.scrollHeight;
+      };
+      const send = (message) => {
+        write('→', message);
+        frame.contentWindow.postMessage(message, location.origin);
+      };
+      window.send = send;
+
+      addEventListener('message', (event) => {
+        if (event.source !== frame.contentWindow || !String(event.data?.type).startsWith('cms:')) return;
+        window.received.push(event.data);
+        if (event.data.type === 'cms:page') state.page = event.data;
+        if (event.data.type === 'cms:select') state.selected = event.data;
+        write('←', event.data);
+      });
+
+      // Targets come from the last "page" message; a clicked element wins over the first match.
+      const sections = () => state.page?.sections ?? [];
+      const binding = (kind, suffix) => {
+        const picked = state.selected?.binding;
+        if (picked?.kind === kind) return picked;
+        const list = (state.page?.bindings ?? []).filter((b) => b.kind === kind && b.sectionId);
+        const found = list.find((b) => suffix && b.path.endsWith(suffix)) ?? list[0];
+        if (!found) write('!', `no ${kind} binding on this page`);
+        return found;
+      };
+      const withBinding = (kind, suffix, build) => {
+        const target = binding(kind, suffix);
+        if (target) send(build(target));
+      };
+      const currentSection = () => state.selected?.section?.id ?? sections()[0]?.id;
+
+      const actions = {
+        hello: () => send({ type: 'cms:hello' }),
+        'select title': () => withBinding('text', 'title', (b) => ({ type: 'cms:select', sectionId: b.sectionId, path: b.path })),
+        'select section': () => send({ type: 'cms:select', sectionId: sections().at(-1)?.id }),
+        'patch text': () => withBinding('text', 'title', (b) => ({ type: 'cms:patch', binding: b, value: `Patched at ${new Date().toLocaleTimeString()}` })),
+        'patch richtext': () => withBinding('richtext', 'body', (b) => ({ type: 'cms:patch', binding: b, value: '<p>Patched <strong>rich</strong> text with a <a href="/contact">link</a>.</p><ul><li>One</li><li>Two</li></ul>' })),
+        'patch link': () => withBinding('link', 'primaryCta', (b) => ({ type: 'cms:patch', binding: b, value: { text: 'Patched link', href: '/contact', target: '_blank', rel: null, title: 'Opens contact' } })),
+        'patch image': () => withBinding('image', 'image', (b) => ({ type: 'cms:patch', binding: b, value: { src: '/images/publish.svg', alt: 'Patched image', title: null, width: 1200, height: 900, loading: 'lazy' } })),
+        'patch attrs': () => withBinding('text', 'title', (b) => ({ type: 'cms:patch-attrs', sectionId: b.sectionId, path: b.path, attrs: { id: 'patched', 'data-test': 'yes', 'aria-label': 'Patched' } })),
+        'clear attrs': () => withBinding('text', 'title', (b) => ({ type: 'cms:patch-attrs', sectionId: b.sectionId, path: b.path, attrs: {} })),
+        'section style': () => send({ type: 'cms:patch-style', sectionId: currentSection(), path: null, style: { background: 'dark', paddingY: 'xl', align: 'center', hideOn: [] } }),
+        'element style': () => withBinding('text', 'title', (b) => ({ type: 'cms:patch-style', sectionId: b.sectionId, path: b.path, style: { color: 'primary', size: '3xl', align: 'right' } })),
+        'insert section': () => {
+          state.inserted += 1;
+          send({
+            type: 'cms:insert-section',
+            index: 1,
+            section: {
+              id: `s_new${String(state.inserted).padStart(3, '0')}`,
+              type: 'features',
+              variant: 'grid-2',
+              props: {
+                eyebrow: 'Inserted',
+                title: 'A section added by the harness',
+                text: '',
+                items: [
+                  { icon: 'rocket', title: 'First', body: 'Added without a server.' },
+                  { icon: 'gift', title: 'Second', body: 'From the block template.' },
+                  { icon: 'star', title: 'Third', body: 'Cloned item.' },
+                  { icon: 'leaf', title: 'Fourth', body: 'Cloned item.' },
+                ],
+              },
+              style: { background: 'surface', paddingY: 'lg', align: 'center', hideOn: [] },
+              elements: { 'props.title': { style: { color: 'primary' }, attrs: { id: 'inserted-title' } } },
+            },
+          });
+        },
+        'move section': () => send({ type: 'cms:move-section', sectionId: state.inserted ? `s_new${String(state.inserted).padStart(3, '0')}` : sections()[0]?.id, toIndex: 3 }),
+        'remove section': () => send({ type: 'cms:remove-section', sectionId: state.inserted ? `s_new${String(state.inserted).padStart(3, '0')}` : sections().at(-1)?.id }),
+        'apply page': async () => {
+          // The deployed JSON is not published, so build a draft from what the page shows.
+          const list = sections();
+          if (!list.length || !state.page.file) return write('!', 'open a block page first');
+          const manifest = await (await fetch('/_cms/manifest.json')).json();
+          const section = (id, type, variant) => {
+            const def = manifest.blocks.find((b) => b.type === type);
+            return { id, type, variant, props: structuredClone(def.defaults), style: def.defaultStyle };
+          };
+          const kept = list.slice(0, -1).reverse().map((s) => section(s.id, s.type, s.variant));
+          if (kept[0]) kept[0].props.title = 'Applied by the harness';
+          send({ type: 'cms:apply-page', file: state.page.file, page: { title: 'Draft', sections: [section('s_apply1', 'cta', 'default'), ...kept] } });
+        },
+        'apply file': () => send({
+          type: 'cms:apply-file',
+          file: 'content/globals/header.json',
+          data: {
+            links: [{ text: 'Applied link', href: '/about' }, { text: 'Second', href: '/contact' }],
+            cta: { text: 'Applied CTA', href: '/contact' },
+            elements: { cta: { attrs: { 'data-applied': 'yes' }, style: { weight: 'bold' } } },
+          },
+        }),
+        'toggle inline': () => {
+          state.inline = !state.inline;
+          send({ type: 'cms:set-inline', enabled: state.inline });
+        },
+        reload: () => send({ type: 'cms:reload' }),
+      };
+
+      for (const [label, action] of Object.entries(actions)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.addEventListener('click', action);
+        document.getElementById('buttons').append(button);
+      }
+      document.getElementById('send').addEventListener('click', () => {
+        try {
+          send(JSON.parse(document.getElementById('custom').value));
+        } catch (error) {
+          write('!', error.message);
+        }
+      });
+      document.getElementById('clear').addEventListener('click', () => (log.textContent = ''));
+      document.getElementById('url').addEventListener('change', (event) => {
+        state.page = state.selected = null;
+        frame.src = event.target.value;
+      });
+      frame.src = document.getElementById('url').value;
+    </script>
+  </body>
+</html>

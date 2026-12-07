@@ -1,0 +1,100 @@
+# Deploy over SSH: build, upload a new release, switch the "current" symlink atomically.
+#
+# IMPORTANT: point the web server's document root at $DEPLOY_PATH/current
+# (not at $DEPLOY_PATH). Layout on the server:
+#   $DEPLOY_PATH/releases/<timestamp>-<sha>/   the last 5 builds
+#   $DEPLOY_PATH/current -> releases/<...>     the live one
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+# secret: SSH_HOST — Server host name or IP address
+# secret: SSH_PORT — SSH port (leave unset for 22)
+# secret: SSH_USER — SSH user that may write to DEPLOY_PATH
+# secret: SSH_PRIVATE_KEY — Private key of that user (its public key goes in authorized_keys)
+# secret: DEPLOY_PATH — Absolute directory on the server that holds the releases
+#
+# Repository variables:
+# var: SITE_URL — Public address of the site, e.g. https://example.com
+# var: CMS_ADMIN_ORIGINS — Origin(s) of the CMS admin allowed to edit visually, comma separated
+
+name: Deploy (SSH)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          PUBLIC_CMS_ADMIN_ORIGINS: ${{ vars.CMS_ADMIN_ORIGINS }}
+
+      - name: Package
+        run: tar -czf site.tgz -C dist .
+
+      - name: Set up SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${SSH_PORT:-22}" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          cat > ~/.ssh/config <<CFG
+          Host deploy
+            HostName $SSH_HOST
+            Port ${SSH_PORT:-22}
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+          CFG
+
+      - name: Upload and switch release
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          : "${DEPLOY_PATH:?Set the DEPLOY_PATH secret}"
+          RELEASE="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          scp site.tgz "deploy:/tmp/site-$RELEASE.tgz"
+          ssh deploy "bash -s -- $(printf '%q %q' "$DEPLOY_PATH" "$RELEASE")" <<'REMOTE'
+          set -euo pipefail
+          DIR="$1"; RELEASE="$2"
+          if [ -e "$DIR/current" ] && [ ! -L "$DIR/current" ]; then
+            echo "$DIR/current exists and is not a symlink; move it away first." >&2
+            exit 1
+          fi
+          mkdir -p "$DIR/releases/$RELEASE"
+          tar -xzf "/tmp/site-$RELEASE.tgz" -C "$DIR/releases/$RELEASE"
+          rm -f "/tmp/site-$RELEASE.tgz"
+          test -f "$DIR/releases/$RELEASE/index.html"
+          # Atomic switch: visitors see either the old or the new release, never a mix.
+          ln -sfn "releases/$RELEASE" "$DIR/current.tmp"
+          mv -Tf "$DIR/current.tmp" "$DIR/current"
+          # Keep the 5 newest releases.
+          cd "$DIR/releases" && ls -1 | sort | head -n -5 | xargs -r rm -rf --
+          echo "Live: $RELEASE"
+          REMOTE

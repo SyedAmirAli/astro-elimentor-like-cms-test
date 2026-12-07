@@ -1,0 +1,5 @@
+{
+  "expect": [
+    "head[1]: <div> is not allowed"
+  ]
+}

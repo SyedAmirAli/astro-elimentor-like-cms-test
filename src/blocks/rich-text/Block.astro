@@ -1,0 +1,11 @@
+---
+import type { BlockProps } from '../../cms/registry';
+import { sanitizeRichText } from '../../cms/sanitize';
+
+const { cms } = Astro.props as BlockProps;
+---
+
+<div class="max-w-3xl section-center:mx-auto">
+  <h2 {...cms.field('props.title', 'text', { class: 'heading mb-6' })}>{cms.text('props.title')}</h2>
+  <div {...cms.field('props.body', 'richtext', { class: 'prose-cms text-lg' })} set:html={sanitizeRichText(cms.value('props.body'))} />
+</div>

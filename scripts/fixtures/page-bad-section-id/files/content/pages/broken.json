@@ -1,0 +1,13 @@
+{
+  "title": "Broken",
+  "sections": [
+    {
+      "id": "hero-1",
+      "type": "cta",
+      "variant": "default",
+      "props": {
+        "title": "x"
+      }
+    }
+  ]
+}

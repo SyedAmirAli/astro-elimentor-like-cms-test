@@ -1,0 +1,26 @@
+---
+/** The only place that writes <head> tags. */
+import { theme } from './content';
+import { resolve } from './seo';
+import { themeCss } from './theme';
+
+interface Props {
+  route: string;
+  title?: string;
+  noindex?: boolean;
+}
+
+const { route, title, noindex } = Astro.props;
+const { entries } = resolve(route, { title, noindex });
+---
+
+{
+  entries.map((entry) => {
+    if (entry.kind === 'title') return <title>{entry.text}</title>;
+    if (entry.kind === 'meta') return <meta {...entry.attrs} />;
+    if (entry.kind === 'link') return <link {...entry.attrs} />;
+    if (entry.kind === 'jsonld') return <script is:inline type="application/ld+json" set:html={entry.json} />;
+    return <Fragment set:html={entry.html} />;
+  })
+}
+<style is:inline set:html={themeCss(theme)}></style>

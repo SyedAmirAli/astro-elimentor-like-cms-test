@@ -1,0 +1,5 @@
+{
+  "expect": [
+    "duplicate section id \"s_abc123\""
+  ]
+}

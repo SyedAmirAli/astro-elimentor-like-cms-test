@@ -1,0 +1,81 @@
+{
+  "type": "hero",
+  "label": "Hero",
+  "description": "Large page opener with heading, text, buttons and image.",
+  "icon": "layout-template",
+  "variants": [
+    {
+      "name": "centered",
+      "label": "Centered"
+    },
+    {
+      "name": "split",
+      "label": "Split with image"
+    }
+  ],
+  "fields": [
+    {
+      "name": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow"
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "label": "Title",
+      "required": true
+    },
+    {
+      "name": "text",
+      "type": "textarea",
+      "label": "Text"
+    },
+    {
+      "name": "primaryCta",
+      "type": "link",
+      "label": "Primary button"
+    },
+    {
+      "name": "secondaryCta",
+      "type": "link",
+      "label": "Secondary button"
+    },
+    {
+      "name": "image",
+      "type": "image",
+      "label": "Image"
+    }
+  ],
+  "defaults": {
+    "eyebrow": "Welcome",
+    "title": "A headline that says what you do",
+    "text": "One or two sentences that explain why a visitor should care and what to do next.",
+    "primaryCta": {
+      "text": "Get started",
+      "href": "/contact",
+      "target": null,
+      "rel": null,
+      "title": null
+    },
+    "secondaryCta": {
+      "text": "Learn more",
+      "href": "/about",
+      "target": null,
+      "rel": null,
+      "title": null
+    },
+    "image": {
+      "src": "/images/placeholder.svg",
+      "alt": "Placeholder illustration",
+      "title": null,
+      "width": 1200,
+      "height": 900,
+      "loading": "lazy"
+    }
+  },
+  "defaultStyle": {
+    "background": "default",
+    "paddingY": "xl",
+    "align": "left"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "type": "cta",
+  "label": "Call to action",
+  "description": "Short pitch with one or two buttons.",
+  "icon": "megaphone",
+  "variants": [
+    {
+      "name": "default",
+      "label": "Default"
+    }
+  ],
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "label": "Title",
+      "required": true
+    },
+    {
+      "name": "text",
+      "type": "textarea",
+      "label": "Text"
+    },
+    {
+      "name": "primaryCta",
+      "type": "link",
+      "label": "Primary button"
+    },
+    {
+      "name": "secondaryCta",
+      "type": "link",
+      "label": "Secondary button"
+    }
+  ],
+  "defaults": {
+    "title": "Ready to get started?",
+    "text": "Invite the visitor to take the next step.",
+    "primaryCta": {
+      "text": "Contact us",
+      "href": "/contact",
+      "target": null,
+      "rel": null,
+      "title": null
+    },
+    "secondaryCta": {
+      "text": "Learn more",
+      "href": "/about",
+      "target": null,
+      "rel": null,
+      "title": null
+    }
+  },
+  "defaultStyle": {
+    "background": "primary",
+    "paddingY": "lg",
+    "align": "center"
+  }
+}

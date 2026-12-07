@@ -1,0 +1,25 @@
+---
+/** One route per file in content/pages. */
+import { pages } from '../cms/content';
+import PageRenderer from '../cms/PageRenderer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Page } from '../cms/types';
+
+export function getStaticPaths() {
+  return pages.map(({ route, page }) => ({
+    params: { slug: route === '/' ? undefined : route.slice(1) },
+    props: { route, page },
+  }));
+}
+
+interface Props {
+  route: string;
+  page: Page;
+}
+
+const { route, page } = Astro.props;
+---
+
+<BaseLayout route={route}>
+  <PageRenderer page={page} />
+</BaseLayout>

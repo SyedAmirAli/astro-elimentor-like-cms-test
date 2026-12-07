@@ -1,0 +1,55 @@
+---
+/**
+ * Example code page: the layout is hand written, but every text, link and image
+ * comes from content/data/contact.json through the cms helpers, so the visual
+ * editor can change them.
+ */
+import data from '../../content/data/contact.json';
+import { createCms } from '../cms/attrs';
+import Icon from '../cms/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout file="content/data/contact.json" title="Contact">
+  <section class="cms-container py-16 sm:py-24">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p {...cms.field('eyebrow', 'text', { class: 'eyebrow' })}>{cms.text('eyebrow')}</p>
+        <h1 {...cms.field('title', 'text', { class: 'text-4xl leading-tight font-extrabold sm:text-5xl' })}>{cms.text('title')}</h1>
+        <p {...cms.field('intro', 'text', { class: 'lead' })}>{cms.text('intro')}</p>
+
+        <dl class="mt-10 space-y-4">
+          <div class="card flex items-start gap-4 !p-5">
+            <span class="text-primary"><Icon name="mail" /></span>
+            <div>
+              <dt {...cms.field('emailLabel', 'text', { class: 'text-sm text-muted' })}>{cms.text('emailLabel')}</dt>
+              <dd><a {...cms.field('email', 'link', { class: 'font-semibold hover:text-primary' })}><span data-cms-text>{cms.text('email.text')}</span></a></dd>
+            </div>
+          </div>
+          <div class="card flex items-start gap-4 !p-5">
+            <span class="text-primary"><Icon name="phone" /></span>
+            <div>
+              <dt {...cms.field('phoneLabel', 'text', { class: 'text-sm text-muted' })}>{cms.text('phoneLabel')}</dt>
+              <dd><a {...cms.field('phone', 'link', { class: 'font-semibold hover:text-primary' })}><span data-cms-text>{cms.text('phone.text')}</span></a></dd>
+            </div>
+          </div>
+          <div class="card flex items-start gap-4 !p-5">
+            <span class="text-primary"><Icon name="map-pin" /></span>
+            <div>
+              <dt {...cms.field('addressLabel', 'text', { class: 'text-sm text-muted' })}>{cms.text('addressLabel')}</dt>
+              <dd {...cms.field('address', 'text', { class: 'font-semibold whitespace-pre-line' })}>{cms.text('address')}</dd>
+            </div>
+          </div>
+        </dl>
+
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a {...cms.field('cta', 'link', { class: 'btn btn-primary' })}><span data-cms-text>{cms.text('cta.text')}</span></a>
+          <p {...cms.field('note', 'text', { class: 'text-sm text-muted' })}>{cms.text('note')}</p>
+        </div>
+      </div>
+      <img {...cms.field('image', 'image', { class: 'h-auto w-full rounded-[calc(var(--theme-radius)*2)] border border-line' })} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+{
+    "siteName": "Astro CMS Test With Laravel Backend",
+    "titleTemplate": "%s · My Site",
+    "defaultImage": "/og-default.png",
+    "defaultImageAlt": "My Site",
+    "locale": "en_US",
+    "twitterSite": null,
+    "head": [],
+    "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://example.com/#organization",
+                "name": "My Site",
+                "url": "https://example.com/",
+                "logo": "https://example.com/favicon.svg"
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://example.com/#website",
+                "name": "My Site",
+                "url": "https://example.com/",
+                "publisher": {
+                    "@id": "https://example.com/#organization"
+                }
+            }
+        ]
+    }
+}

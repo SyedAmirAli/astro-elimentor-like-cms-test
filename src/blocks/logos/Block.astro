@@ -1,0 +1,17 @@
+---
+import type { BlockProps } from '../../cms/registry';
+
+const { cms } = Astro.props as BlockProps;
+const items = (cms.value('props.items') ?? []) as unknown[];
+---
+
+<h2 {...cms.field('props.title', 'text', { class: 'text-sm font-semibold tracking-widest text-muted uppercase' })}>{cms.text('props.title')}</h2>
+<ul class="mt-7 flex flex-wrap items-center gap-x-12 gap-y-6 section-center:justify-center" {...cms.list('props.items')}>
+  {
+    items.map((_, i) => (
+      <li {...cms.item(i)}>
+        <img {...cms.field(`props.items.${i}.image`, 'image', { class: 'h-8 w-auto max-w-44 object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0' })} />
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,78 @@
+{
+  "type": "testimonials",
+  "label": "Testimonials",
+  "description": "Quotes from customers.",
+  "icon": "quote",
+  "variants": [
+    {
+      "name": "default",
+      "label": "Default"
+    }
+  ],
+  "fields": [
+    {
+      "name": "eyebrow",
+      "type": "text",
+      "label": "Eyebrow"
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "label": "Title"
+    },
+    {
+      "name": "items",
+      "type": "list",
+      "label": "Testimonials",
+      "itemLabel": "Testimonial",
+      "item": [
+        {
+          "name": "quote",
+          "type": "textarea",
+          "label": "Quote",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "label": "Name",
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "label": "Role"
+        },
+        {
+          "name": "avatar",
+          "type": "image",
+          "label": "Photo"
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "eyebrow": "Testimonials",
+    "title": "What people say",
+    "items": [
+      {
+        "quote": "Replace this with a real quote from a happy customer.",
+        "name": "Customer name",
+        "role": "Role, Company",
+        "avatar": {
+          "src": "/images/avatar-1.svg",
+          "alt": "",
+          "title": null,
+          "width": 96,
+          "height": 96,
+          "loading": "lazy"
+        }
+      }
+    ]
+  },
+  "defaultStyle": {
+    "background": "surface",
+    "paddingY": "lg",
+    "align": "center"
+  }
+}
