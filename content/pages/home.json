@@ -7,7 +7,7 @@
       "variant": "split",
       "props": {
         "eyebrow": "Your new website is ready",
-        "title": "Edit your site visually. Keep it fast forever.",
+        "title": "Edit your site visually. ",
         "text": "This page is plain static HTML built from files in your own repository. Open the editor, click any text or image, change it and publish.",
         "primaryCta": {
           "text": "See how it works",
